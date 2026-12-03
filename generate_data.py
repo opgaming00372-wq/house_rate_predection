@@ -40,5 +40,11 @@ df = pd.DataFrame({
     "school_rating": school_rating,
     "price": price.round(-2).astype(int),
 })
+import os
+
+os.makedirs("data", exist_ok=True)
+
 df.to_csv("data/house_prices.csv", index=False)
+
+print("Dataset generated successfully!")
 print(df.describe().T)
